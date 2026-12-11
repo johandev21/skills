@@ -32,7 +32,9 @@ Guardrail: no parenthesized counts such as (3).
 
 ## Cards
 
-Give cards to independent, meaningful units: selectable entities, reusable objects, collection items, content needing containment. Lay out headings with short text, related fields, and breathing room as plain sections.
+Use single-level cards deliberately when visual containment improves scannability, comparison, or grouping: parallel collection items, pricing or reference tiers, distinct triage or decision callouts, FAQ items or grouped answers, selectable entities, and reusable objects. Style cards with clean internal padding, a flat or subtly tinted surface (or subtle border), and consistent radius.
+
+Guardrail: one card level per region — never place cards inside cards, and use typography, spacing, and alignment inside a card rather than nested inner boxes or badges. Lay out standalone section headings and short intro copy as open layout rather than wrapping them in a card.
 
 ## Buttons and actions
 
@@ -98,4 +100,4 @@ Guardrail: no invented metrics, testimonials, statistics, or decorative datasets
 
 ## Final design test
 
-Review every card, border, divider, separator, badge, icon, count, tab label, gradient, shadow, animation, and container. For each one, ask: does this communicate hierarchy, state, grouping, or interaction? What fails the bar goes. The interface reads as intentional hierarchy, spacing, and product-specific decisions.
+Review every nested container, card, border, divider, separator, badge, icon, count, tab label, gradient, shadow, animation, and container. Verify there are no cards inside cards, and for each element ask: does this communicate hierarchy, state, grouping, or interaction? What fails the bar goes. The interface reads as intentional hierarchy, spacing, and product-specific decisions.

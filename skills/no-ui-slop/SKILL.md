@@ -5,19 +5,19 @@ description: Eliminate ui-slop from generated interfaces into intentional produc
 
 # No UI Slop
 
-Make each interface feel intentionally designed for its task. Treat hierarchy, spacing, and product-specific decisions as the design; treat containers, decoration, and motion as costs that earn their place.
+Make each interface feel intentionally designed for its task. Treat hierarchy, spacing, and product-specific decisions as the foundation; use cards deliberately at one level where visual containment improves scannability or grouping, and treat nested containers, decoration, and motion as costs that earn their place.
 
 ## Workflow
 
-1. Establish hierarchy with type, spacing, and alignment before adding containers. Set reading flow and emphasis first; add a container only when open layout cannot express the grouping.
-2. Justify every card, border, separator, badge, icon, shadow, and animation against one test: it communicates hierarchy, state, grouping, or interaction. Remove what fails the test.
+1. Establish hierarchy with type, spacing, and alignment, and use single-level cards where items benefit from clear visual boundaries, comparison, or scannability.
+2. Justify every nested container, border, separator, badge, icon, shadow, and animation against one test: it communicates hierarchy, state, grouping, or interaction. Remove what fails the test — and never nest cards inside cards.
 3. Apply one restrained system for surfaces, radius, color, type, and elevation. Reuse the product's tokens and primitives; introduce a new value only for a distinct semantic role — see [reference.md](reference.md).
 4. Fit density, actions, and responsiveness to the task. Keep related information close, keep one clear control per action with primary/secondary/tertiary order, and re-place hierarchy and actions for small screens rather than stacking the desktop grid — see [reference.md](reference.md).
-5. Run the final justification pass over every container and decoration. The work is complete when each remaining element passes the step-2 test, each new value belongs to the system from step 3, and every state in [reference.md](reference.md) renders with its precedence intact.
+5. Run the final justification pass over every container and decoration. The work is complete when each remaining element passes the step-2 test, no region nests cards inside cards, each new value belongs to the system from step 3, and every state in [reference.md](reference.md) renders with its precedence intact.
 
 ## Restraint rules
 
-- Prefer `Page → Section → Content` with whitespace and alignment. Separate stacked rows and sections with gap, padding, and layout rhythm, not divider lines. Reserve cards for independent units: selectable entities, reusable objects, collection items, content needing containment.
+- Prefer `Page → Section → Content` with whitespace and alignment, using single-level cards for independent or scannable units: parallel collection items, pricing or reference tiers, triage/callout blocks, FAQ items or groups, selectable entities, and content needing containment. Keep at most one card level per region — never nest cards inside cards, and separate stacked rows inside a card with gap and typography rather than divider lines or inner boxes.
 - Keep one visual system: small consistent radius with pills only for naturally pill-shaped controls, one accent plus semantic states, flat surfaces over gradients and glass, elevation only for floating layers.
 - Let typography carry hierarchy through size, weight, and spacing in Title Case. Keep body text quieter than headings and actions.
 - Give each action one clear control. Use links or text actions for low emphasis, icons only when they improve recognition, and standard navigation over invented controls.
@@ -38,8 +38,8 @@ Do not load it preemptively. The workflow states which step each section serves.
 
 The work is complete when:
 
-- Every container, border, divider, badge, icon, count, shadow, and animation communicates hierarchy, state, grouping, or interaction, and what does not is removed.
+- Every card is single-level (no cards inside cards), and every border, divider, badge, icon, count, shadow, and animation communicates hierarchy, state, grouping, or interaction, and what does not is removed.
 - Every visual value belongs to one restrained system with no transplantable generic pattern surviving.
 - Every action has one clear control with stable state precedence, and density serves the task on desktop and small screens.
 
-In the handoff, name elements removed, values consolidated into the system, and each intentional deviation with its product reason.
+In the handoff, name any clutter or nested containers removed, values consolidated into the system, and each intentional deviation with its product reason.
